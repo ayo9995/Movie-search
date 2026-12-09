@@ -1,0 +1,131 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #0f0f13;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.app h1 {
+  margin: 0 0 15px;
+  font-size: 3.5rem;
+}
+
+.app p {
+  margin: 0 0 35px;
+  font-size: 1.2rem;
+  color: #b3b3b3;
+}
+
+.search-bar {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 800px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 18px 20px;
+  font-size: 1.2rem;
+  background-color: #1f2026;
+  color: white;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  border-color: greenyellow;
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: #777;
+}
+
+.search-bar button {
+  padding: 18px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  background-color: greenyellow;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.search-bar button:hover {
+  background-color: grey;
+  transition: ease-in-out 0.5s  ;
+}
+.search-section {
+  min-height: 100vh;
+  padding: 12vh 20px 30px;   /* extra top padding pushes content down a bit */
+  display: flex;
+  flex-direction: column;
+  align-items: center;       /* horizontal centering */
+  text-align: center;
+}
+
+.search-section h1 {
+  margin: 0 0 15px;
+  font-size: 3.5rem;
+}
+
+.search-section p {
+  margin: 0 0 35px;
+  font-size: 1.2rem;
+  color: #b3b3b3;
+}
+.results {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));  
+  max-width: 1200px;                                              
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin-top: 40px;
+}
+
+.movie-card {
+  background-color: #1f2026;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.movie-card img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.movie-card h3 {
+  margin: 10px 0 4px;
+  font-size: 1rem;
+}
+
+.movie-card span {
+  color: #b3b3b3;
+  font-size: 0.9rem;
+}
+
+.no-poster {
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #2a2b33;
+  border-radius: 6px;
+  color: #777;
+}
