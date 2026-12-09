@@ -14,17 +14,39 @@ body {
   padding: 30px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   text-align: center;
 }
 
-.app h1 {
+.app p {
+  margin: 0 0 35px;
+  font-size: 1.2rem;
+  color: #b3b3b3;
+}
+
+.app p.error {
+  margin: 15px 0 0;
+  font-size: 1rem;
+  color: red;
+}
+
+/* Search section */
+.search-section {
+  width: 100%;
+  padding: 12vh 20px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.search-section h1 {
   margin: 0 0 15px;
   font-size: 3.5rem;
 }
 
-.app p {
+.search-section p {
   margin: 0 0 35px;
   font-size: 1.2rem;
   color: #b3b3b3;
@@ -44,9 +66,8 @@ body {
   font-size: 1.2rem;
   background-color: #1f2026;
   color: white;
-  border: 2px solid #ccc;
+  border: 2px solid greenyellow;
   border-radius: 8px;
-  border-color: greenyellow;
   outline: none;
 }
 
@@ -63,38 +84,20 @@ body {
   border: none;
   border-radius: 8px;
   cursor: pointer;
+  transition: background-color 0.5s ease-in-out;
 }
 
 .search-bar button:hover {
   background-color: grey;
-  transition: ease-in-out 0.5s  ;
-}
-.search-section {
-  min-height: 100vh;
-  padding: 12vh 20px 30px;   /* extra top padding pushes content down a bit */
-  display: flex;
-  flex-direction: column;
-  align-items: center;       /* horizontal centering */
-  text-align: center;
 }
 
-.search-section h1 {
-  margin: 0 0 15px;
-  font-size: 3.5rem;
-}
-
-.search-section p {
-  margin: 0 0 35px;
-  font-size: 1.2rem;
-  color: #b3b3b3;
-}
-.results {
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));  
-  max-width: 1200px;                                              
+/* Results */
+.movie-container {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 20px;
   width: 100%;
-  max-width: 1000px;
+  max-width: 1200px;
   margin-top: 40px;
 }
 
@@ -102,22 +105,12 @@ body {
   background-color: #1f2026;
   border-radius: 8px;
   padding: 12px;
-  text-align: center;
+  text-align: left;
 }
 
 .movie-card img {
   width: 100%;
   border-radius: 6px;
-}
-
-.movie-card h3 {
-  margin: 10px 0 4px;
-  font-size: 1rem;
-}
-
-.movie-card span {
-  color: #b3b3b3;
-  font-size: 0.9rem;
 }
 
 .no-poster {
@@ -128,4 +121,23 @@ body {
   background-color: #2a2b33;
   border-radius: 6px;
   color: #777;
+}
+
+.movie-info h2 {
+  margin: 10px 0 6px;
+  font-size: 1.1rem;
+}
+
+.movie-info p {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: #b3b3b3;
+}
+
+footer {
+  margin-top: 60px;
+  max-width: 600px;
+  font-size: 0.8rem;
+  color: #777;
+  text-align: center;
 }

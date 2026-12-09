@@ -1,22 +1,23 @@
-import React from 'react'
-
-const SearchBar = ({ searchTerm, setSearchTerm, onSearch }) => {
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    onSearch()
-  }
-
+function SearchBar({ search, setSearch, onSearch }) {
   return (
-    <form className='search-bar' onSubmit={handleSubmit}>
-      <input
-        type='text'
-        placeholder='Enter movie title...'
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-      />
-      <button type='submit'>Search Movie</button>
-    </form>
-  )
+    <section className="search-section">
+      <h1>Movie Search App</h1>
+      <p>Search for your favourite movies</p>
+
+      <form className="search-bar" onSubmit={onSearch}>
+        <input
+          type="text"
+          placeholder="Enter movie title..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+        <button type="submit">
+          Search Movie
+        </button>
+      </form>
+    </section>
+  );
 }
 
-export default SearchBar
+export default SearchBar;

@@ -1,76 +1,127 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import SearchBar from "./SearchBar.jsx";
+function App() {
+  // Stores what the user types
+  const [search, setSearch] = useState("");
 
-const App = () => {
-  const [query, setQuery] = useState("");
-  const [result, setResult] = useState([]);
-  const [reloading, setReloading] = useState(false);
+  // Stores the movies returned by the API
+  const [movies, setMovies] = useState([]);
+
+  // Controls the loading message
+  const [loading, setLoading] = useState(false);
+
+  // Stores error messages
   const [error, setError] = useState("");
 
-  const handleSearch = async () => {
-    if (!query.trim()) {
-      setError("Enter a valid movie title.");
+  // Your TMDB API key
+  const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+
+  // Function that searches for movies
+  const handleSearch = async (e) => {
+    e.preventDefault();
+
+    if (!search.trim()) {
+      setError("Please enter a movie title.");
+      setMovies([]);
       return;
     }
-    setReloading(true);
+
+    setLoading(true);
     setError("");
+    setMovies([]);
 
     try {
-      const domain = "api." + "tvmaze.com";
-      const path = "/search/shows?q=";
-      const response = await fetch("https://" + domain + path + query);
+      // Connect to TMDB API
+      const response = await fetch(
+        `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(search)}`
+      );
 
       if (!response.ok) {
-        throw new Error("Failed To Fetch Movies");
+        throw new Error("Could not fetch movies. Check your API key.");
       }
 
+      // Convert response to JSON
       const data = await response.json();
-      setResult(data);
+
+      // Save movies in state
+      setMovies(data.results);
+
+      if (data.results.length === 0) {
+        setError("No movies found. Try another title.");
+      }
+
     } catch (err) {
-      setError("Error Fetching Movies. Please Try Again");
+      setError(err.message);
     } finally {
-      setReloading(false);
+      setLoading(false);
     }
   };
 
   return (
-    <section className="search-section">
-      <h1>Movie Search</h1>
+    <div className="app">
 
-      <p>Search your favorite movies in real time</p>
+      {/* Your search bar */}
+      <SearchBar
+        search={search}
+        setSearch={setSearch}
+        onSearch={handleSearch}
+      />
 
-      <div className="search-bar">
-        <input
-          type="text"
-          placeholder="Enter Movie Title"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <button onClick={handleSearch} disabled={reloading}>
-          {reloading ? "Searching..." : "Search Movie"}
-        </button>
+      {/* Loading message */}
+      {loading && <p>Searching for movies...</p>}
+
+      {/* Error message */}
+      {error && <p className="error">{error}</p>}
+
+      {/* Display movie results */}
+      <div className="movie-container">
+
+        {movies.map((movie) => (
+
+          <div className="movie-card" key={movie.id}>
+
+            {movie.poster_path ? (
+              <img
+                src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+                alt={movie.title}
+              />
+            ) : (
+              <div className="no-poster">
+                No poster available
+              </div>
+            )}
+
+            <div className="movie-info">
+
+              <h2>{movie.title}</h2>
+
+              <p>
+                Release Date: {movie.release_date || "Unknown"}
+              </p>
+
+              <p>
+                ⭐ Rating: {movie.vote_average?.toFixed(1) ?? "N/A"}/10
+              </p>
+
+              <p>
+                {movie.overview || "No description available."}
+              </p>
+
+            </div>
+
+          </div>
+
+        ))}
+
       </div>
 
-      {error && <p style={{ color: "red", marginTop: "10px" }}>{error}</p>}
+      <footer>
+        This product uses the TMDB API but is not endorsed or
+        certified by TMDB.
+      </footer>
 
-      {result.length > 0 && !error && (
-        <div className="results">
-          {result.map((item) => (
-            <div className="movie-card" key={item.show.id}>
-              {item.show.image ? (
-                <img src={item.show.image.medium} alt={item.show.name} />
-              ) : (
-                <div className="no-poster">No Poster</div>
-              )}
-              <h3>{item.show.name}</h3>
-              <span>
-                {item.show.premiered ? item.show.premiered.slice(0, 4) : "N/A"}
-              </span>
-            </div>
-          ))}
-        </div>
-      )}
-    </section>
+    </div>
   );
-};
+}
 
 export default App;
